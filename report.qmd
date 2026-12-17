@@ -268,7 +268,7 @@ For the implementation of both networks, we utilize PyTorch. The architecture co
 
 The deterministic and Bayesian networks share the same overall architecture. The primary difference is that in the Bayesian network, the standard convolutional and linear layers are replaced with Bayesian versions, where the weights and biases are treated as Gaussian random variables. For simplicity, we assume standard normal priors and implement the Bayesian layers through the local reparametrization trick described previously.
 
-The full implementation can be found at [GitHub](INSERT-GITHUB-LINK).
+The full implementation can be found at [GitHub](https://github.com/sethpua/bayesian_cnn).
 
 # Data Source
 
