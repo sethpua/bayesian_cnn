@@ -1,0 +1,222 @@
+---
+title: "Bayesian Convolutional Neural Networks"
+subtitle: "A Comparison with Deterministic CNNs"
+author: "Seth Pua"
+format:
+  beamer:
+    theme: metropolis
+    aspectratio: 169
+    fontsize: 11pt
+    slide-level: 2
+    keep-tex: true
+execute:
+  enabled: false
+---
+
+## Motivation
+
+**Deterministic CNN**
+
+- Learns fixed weights and biases.
+- Softmax probabilities can be interpreted as confidence, but the network can be confidently wrong.
+
+**Bayesian CNN**
+
+- Learns approximate Gaussian posterior distributions over the weights and biases.
+- Multiple stochastic forward passes allow us to investigate predictive uncertainty.
+
+**Goal:** Can we obtain more informative uncertainty estimates while maintaining comparable classification accuracy?
+
+## Data Source: Animals-10
+
+- Approximately 28,000 images belonging to ten animal classes.
+- We retain 24,209 images with the `.jpeg` extension.
+- Images are resized to $128\times128$, with pixel values scaled to $[0,1]$.
+- Input: $3\times128\times128$ tensor; output: ten logits.
+- No manual removal of erroneous or unusual images.
+
+Source: [Animals-10, Kaggle](https://www.kaggle.com/datasets/alessiocorrado99/animals10)
+
+## Gaussian Weight Distributions {.shrink}
+
+Recall the mapping for a traditional linear layer:
+
+$$
+\mathbf{z}=W\mathbf{x}+\mathbf{b}.
+$$
+
+We approximate the posterior using independent Gaussian distributions:
+
+$$
+W_{ij}\sim\mathcal{N}(\mu_{ij},\sigma_{ij}^2),\qquad
+b_i\sim\mathcal{N}(\mu_{b_i},\sigma_{b_i}^2).
+$$
+
+Ordinary reparametrization:
+
+$$
+W=M_W+S_W\odot E_W,\qquad (E_W)_{ij}\sim\mathcal{N}(0,1).
+$$
+
+$$
+\sigma=\operatorname{softplus}(\rho)=\log(1+e^\rho).
+$$
+
+## Local Reparametrization: Linear Layers {.shrink}
+
+Conditional on the input, each output is Gaussian:
+
+$$
+z_i=\sum_{j=1}^{n}W_{ij}x_j+b_i.
+$$
+
+$$
+\begin{aligned}
+\mathbb{E}[z_i\mid\mathbf{x}]&=\sum_{j=1}^{n}x_j\mu_{ij}+\mu_{b_i},\\
+\operatorname{Var}(z_i\mid\mathbf{x})&=\sum_{j=1}^{n}x_j^2\sigma_{ij}^2+\sigma_{b_i}^2.
+\end{aligned}
+$$
+
+$$
+\boxed{\mathbf{z}=M_W\mathbf{x}+M_b+\sqrt{S_W^2\mathbf{x}^2+S_b^2}\odot E_z}
+$$
+
+Here $E_z\sim\mathcal{N}(\mathbf{0},I_m)$; powers and roots are element-wise. We sample the output rather than the weights.
+
+## Local Reparametrization: Convolutional Layers {.shrink}
+
+For a single input and output channel:
+
+$$
+Z_{ij}=\sum_{p=1}^{k}\sum_{q=1}^{k}W_{pq}X_{i+p-1,j+q-1}+b.
+$$
+
+By similar reasoning, the marginal means and variances are
+
+$$
+M_Z=X*M_W+M_b,\qquad S_Z^2=X^2*S_W^2+S_b^2.
+$$
+
+$$
+\boxed{Z=X*M_W+M_b+\sqrt{X^2*S_W^2+S_b^2}\odot E_Z}
+$$
+
+- Two convolutions: one for the mean and another for the marginal variance.
+- Independent entries of $E_Z$ neglect spatial covariance induced by shared weights.
+
+## Implementation
+
+Both networks use the same architecture in PyTorch.
+
+| Layer | Output dimensions |
+|:--|:--|
+| Input | $3\times128\times128$ |
+| Conv + ReLU + MaxPool | $16\times64\times64$ |
+| Conv + ReLU + MaxPool | $32\times32\times32$ |
+| Conv + ReLU + MaxPool | $64\times16\times16$ |
+| Adaptive average pooling | $64\times4\times4$ |
+| Flatten + Linear + ReLU | $128$ |
+| Linear | $10$ |
+
+All convolutional kernels are $3\times3$. Trainable parameters: 156,074 deterministic; 312,148 Bayesian.
+
+## Training and Testing
+
+- Train / validation / test: 70% / 20% / 10%.
+- 30 epochs, Adam, learning rate $10^{-3}$, batch size 512.
+- Deterministic loss: cross-entropy.
+- Bayesian loss: normalized negative ELBO (standard normal prior).
+
+$$
+\mathcal{L}=\mathcal{L}_{CE}+\frac{1}{N}D_{\mathrm{KL}}(q_\theta(w)\|p(w)).
+$$
+
+At testing, average the probabilities from 30 stochastic passes before taking the predicted class:
+
+$$
+\bar p=\frac{1}{30}\sum_{t=1}^{30}\operatorname{softmax}(Z^{(t)}).
+$$
+
+## Training and Validation Accuracy
+
+::: columns
+::: {.column width="66%"}
+![](figures/training_vs_validation_accuracy.pdf){width=100%}
+:::
+::: {.column width="34%"}
+**Test accuracy**
+
+- Deterministic: 57.11%
+- Bayesian: 56.94%
+
+Higher Bayesian training accuracy did not translate into better test accuracy.
+:::
+:::
+
+## Confusion Matrices
+
+::: columns
+::: {.column width="50%"}
+**Deterministic CNN**
+
+![](figures/deterministic_cnn_confusion.pdf){width=100%}
+:::
+::: {.column width="50%"}
+**Bayesian CNN**
+
+![](figures/bayesian_confusion.pdf){width=100%}
+:::
+:::
+
+Rows are normalized by true class; the diagonal gives per-class recall.
+
+## Predictive Uncertainty
+
+$$
+H(p)=-\sum_{i=1}^{10}p_i\log(p_i),\qquad 0\leq H(p)\leq\log(10).
+$$
+
+::: columns
+::: {.column width="62%"}
+![](figures/uncertainty_predictions.pdf){width=100%}
+:::
+::: {.column width="38%"}
+- Both models express more uncertainty on incorrect predictions.
+- Lower median entropy for correct Bayesian predictions.
+- No corresponding increase for incorrect predictions.
+:::
+:::
+
+## Conclusion
+
+- Nearly identical test accuracy despite doubling the trainable parameters.
+- Some differences in predictive uncertainty, but no conclusive advantage for the Bayesian approach.
+
+**Possible Alterations**
+
+- Preserve spatial covariance in convolutional sampling.
+- Test uncertainty on withheld animal classes.
+
+\small
+
+**References:** [Shridhar et al. (2019)](https://arxiv.org/abs/1901.02731); [Kingma et al. (2015)](https://arxiv.org/abs/1506.02557); [Animals-10](https://www.kaggle.com/datasets/alessiocorrado99/animals10).
+
+## Predictions on External Images
+
+![](figures/example_prediction_1.pdf){width=100%}
+
+## Predictions on External Images
+
+![](figures/example_prediction_2.pdf){width=100%}
+
+## Predictions on External Images
+
+![](figures/example_prediction_3.pdf){width=100%}
+
+## Predictions on External Images
+
+![](figures/example_prediction_4.pdf){width=100%}
+
+## Predictions on External Images
+
+![](figures/example_prediction_5.pdf){width=100%}

@@ -1,0 +1,710 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{amsmath}
+\usepackage{bm}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Bayesian Convolutional Neural Networks},
+  pdfauthor={Seth Pua},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Bayesian Convolutional Neural Networks}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A Comparison with Deterministic Neural Networks}
+\author{Seth Pua}
+\date{}
+\begin{document}
+\maketitle
+
+
+\setstretch{1}
+\section{Introduction}\label{introduction}
+
+For my final project, I wanted to explore the implementation of Bayesian
+inference in neural network classifiers. In particular, I wanted to work
+with a problem that involves computer vision. In this project, we will
+be working with an image classification problem for the Animals-10
+dataset, with the simple objective of classifying each image with one of
+ten possible animal classes. We will be comparing the performances of a
+deterministic neural network (CNN) and a Bayesian convolutional neural
+network.
+
+A traditional deterministic classifier produces a probability
+distribution over the possible classes utilizing the softmax function
+and output logits. The class with the highest predicted probability is
+then selected as the prediction of the network. Although this can serve
+as a measure of confidence, it does not explicitly account for
+uncertainty in the learned weights of the network. A potential fault of
+this method is that deterministic classifiers can be over confident in
+incorrect predictions. Bayesian neural networks instead treat each of
+the weights as random variables and seeks to approximate their posterior
+distributions. As a result, the output of such a network is itself
+random, and we can investigate the uncertainty of the model by comparing
+results of the same input but different instances of the weights. The
+objective of this project is to investigate if Bayesian Networks provide
+advantages over a traditional classifier.
+
+\section{Bayesian Convolutional Neural Networks for Image
+Classification}\label{bayesian-convolutional-neural-networks-for-image-classification}
+
+Image classification is a problem well suited for neural networks, since
+the task of classifying images is comparatively simple for humans,
+whereas explicitly defining distinguishing features and implementing
+algorithms based on these features can be considerably more difficult. A
+machine learning approach offers the advantage that, given a labeled
+dataset, we can employ a neural network to automatically learn relevant
+features.
+
+Furthermore, utilizing convolutional layers is particularly effective
+because of their ability to exploit the spatial structure of images.
+These layers also allow for the hierarchical learning of features, where
+simple features such as edges and corners can be combined through
+successive layers to form more complex features such as fur textures,
+snouts, and general body shapes. Thus, a convolutional neural network
+provides a natural starting point for incorporating Bayesian inference
+into an image classification model.
+
+\section{Bayesian Convolutional Neural
+Networks}\label{bayesian-convolutional-neural-networks}
+
+\subsection{Local Reparameterization Trick for Linear
+Layers}\label{local-reparameterization-trick-for-linear-layers}
+
+Our implementation of the local reparameterization trick for
+convolutional layers follows the approach described by
+\href{https://arxiv.org/abs/1901.02731}{Shridhar et al.~(2019)}.
+
+Before exploring Bayesian Convolutional Neural Networks, it's important
+to revisit the linear layers. Recall for a traditional linear layer, we
+have the following mapping.
+
+\[
+\mathbf{z} = W\mathbf{x} + \mathbf{b},
+\]
+
+where
+
+\[
+W \in \mathbb{R}^{m \times n}, \qquad
+\mathbf{x} \in \mathbb{R}^{n}, \qquad
+\mathbf{b} \in \mathbb{R}^{m}.
+\]
+
+For a simple implementation of Bayesian Inference, we simply take each
+of the weights to be normally distributed, and we wish to learn means
+and variances of each of these distributions.
+
+\[
+W_{ij} \sim \mathcal{N}(\mu_{ij}, \sigma_{ij}^{2}),
+\qquad
+b_i \sim \mathcal{N}(\mu_{b_i}, \sigma_{b_i}^{2}).
+\]
+
+Note that we can compose these into matrices.
+
+\[
+M_W =
+\begin{bmatrix}
+\mu_{11} & \cdots & \mu_{1n} \\
+\vdots & \ddots & \vdots \\
+\mu_{m1} & \cdots & \mu_{mn}
+\end{bmatrix},
+\qquad
+S_W =
+\begin{bmatrix}
+\sigma_{11} & \cdots & \sigma_{1n} \\
+\vdots & \ddots & \vdots \\
+\sigma_{m1} & \cdots & \sigma_{mn}
+\end{bmatrix}.
+\]
+
+and we do a similar thing to compose \(M_b\) and \(S_b\).
+
+So the ordinary reparametrization trick is as follows.
+
+\[
+W = M_W + S_W \odot E_W,
+\qquad
+(E_W)_{ij} \overset{\mathrm{iid}}{\sim}
+\mathcal{N}(0,1).
+\]
+
+\[
+\mathbf{b} = M_b + S_b \odot E_b,
+\qquad
+E_b \sim \mathcal{N}(\mathbf{0}, I_m).
+\]
+
+So substituting this into a linear layer, we can simply perform a sample
+of the noise, and then get the output.\\
+\[
+\mathbf{z} =
+(M_W + S_W \odot E_W)\mathbf{x}
++ M_b + S_b \odot E_b.
+\]
+
+But note how the output depends on the normally distributed parameters.
+Since we assume them to be independent, the output itself should also be
+Gaussian. We can derive the mean and variation as follows for each of
+the components.
+
+\[
+\begin{aligned}
+\mathbb{E}[z_i \mid \mathbf{x}]
+&= \mathbb{E}\left[
+\sum_{j=1}^{n} W_{ij}x_j + b_i
+\;\middle|\; \mathbf{x}
+\right] \\
+&= \sum_{j=1}^{n} x_j\mathbb{E}[W_{ij}]
++ \mathbb{E}[b_i] \\
+&= \sum_{j=1}^{n} x_j\mu_{ij} + \mu_{b_i}.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\operatorname{Var}(z_i \mid \mathbf{x})
+&= \operatorname{Var}\left(
+\sum_{j=1}^{n} W_{ij}x_j + b_i
+\;\middle|\; \mathbf{x}
+\right) \\
+&= \sum_{j=1}^{n}\operatorname{Var}(W_{ij}x_j)
++ \operatorname{Var}(b_i) \\
+&= \sum_{j=1}^{n}x_j^2\operatorname{Var}(W_{ij})
++ \operatorname{Var}(b_i) \\
+&= \sum_{j=1}^{n}x_j^2\sigma_{ij}^2
++ \sigma_{b_i}^2.
+\end{aligned}
+\]
+
+Let's compose the mean output and variance of the output.
+
+\[
+M_z = M_W\mathbf{x} + M_b,
+\]
+
+\[
+S_z^2 = S_W^2\mathbf{x}^2 + S_b^2.
+\]
+
+Thus, for a single linear layer, we can directly sample it as follows.
+
+\[
+\mathbf{z} = M_z + S_z \odot E_z,
+\qquad
+E_z \sim \mathcal{N}(\mathbf{0}, I_m).
+\]
+
+or by definition, we have the calculation as such.
+
+\[
+\boxed{
+\mathbf{z} =
+M_W\mathbf{x} + M_b +
+\sqrt{S_W^2\mathbf{x}^2 + S_b^2}
+\odot E_z
+}
+\]
+
+So all we have to sample is \(E_z\).
+
+One final quirk to work out is rather than directly training \(\sigma\),
+we should instead parametrize it in terms of \(\rho\) because we don't
+want to accidentally worry about negative variances. See below the
+softplus parametrization, a common method to deal with this problem.
+
+\[
+\sigma = \operatorname{softplus}(\rho)
+= \log(1 + e^{\rho}),
+\qquad \rho \in \mathbb{R}.
+\]
+
+\subsection{Local Reparametrization for Convolutional
+Layers}\label{local-reparametrization-for-convolutional-layers}
+
+Now that we have established the local reparametrization trick for
+linear layers, we wish to extend this idea to convolutional layers. Note
+that a convolution is also a linear operation, but with more structure
+imposed on the weights. Rather than having a unique weight associated
+with every connection between the input and output, we have a collection
+of weights that compose a kernel, which is applied across the input.
+
+For simplicity, let us first consider a two-dimensional convolution with
+a single input and output channel. We can express the output of the
+convolution as follows.
+
+\[
+Z = X * W + b,
+\]
+
+where \(X\) is the input, \(W\) is the convolutional kernel, \(b\) is
+the bias, and \(*\) denotes the convolution operation. For a kernel of
+size \(k \times k\), we can express an individual component of the
+output as
+
+\[
+Z_{ij} =
+\sum_{p=1}^{k}\sum_{q=1}^{k}
+W_{pq}X_{i+p-1,j+q-1}+b.
+\]
+
+Similar to what we did for the linear layer, we take each of the weights
+and biases to be independently normally distributed.
+
+\[
+W_{pq} \sim \mathcal{N}(\mu_{pq},\sigma_{pq}^2),
+\qquad
+b \sim \mathcal{N}(\mu_b,\sigma_b^2).
+\]
+
+Again, we can compose the means and standard deviations of the weight
+distributions into \(M_W\) and \(S_W\). Since each component of the
+convolution output is simply a linear combination of normally
+distributed random variables for a given input, each component of the
+output is also normally distributed.
+
+Following the same reasoning as for the linear layer, we can calculate
+the mean of each component as follows.
+
+\[
+\begin{aligned}
+\mathbb{E}[Z_{ij}\mid X]
+&= \mathbb{E}\left[
+\sum_{p=1}^{k}\sum_{q=1}^{k}
+W_{pq}X_{i+p-1,j+q-1}+b
+\;\middle|\;X
+\right]\\
+&= \sum_{p=1}^{k}\sum_{q=1}^{k}
+\mu_{pq}X_{i+p-1,j+q-1}+\mu_b.
+\end{aligned}
+\]
+
+Similarly, under our assumption of independence of the weights and bias,
+we can calculate the variance.
+
+\[
+\begin{aligned}
+\operatorname{Var}(Z_{ij}\mid X)
+&= \sum_{p=1}^{k}\sum_{q=1}^{k}
+\operatorname{Var}(W_{pq}X_{i+p-1,j+q-1})
++\operatorname{Var}(b)\\
+&= \sum_{p=1}^{k}\sum_{q=1}^{k}
+\sigma_{pq}^2X_{i+p-1,j+q-1}^2+\sigma_b^2.
+\end{aligned}
+\]
+
+What is particularly convenient about these calculations is that both
+the mean and variance of the individual output components can themselves
+be calculated through convolution operations. Thus, we can compose the
+mean and variance of the output as follows.
+
+\[
+M_Z = X * M_W + M_b,
+\]
+
+\[
+S_Z^2 = X^2 * S_W^2 + S_b^2.
+\]
+
+Note that the squaring operations are performed element-wise. Thus,
+similar to the linear layer, we can directly sample the output through
+the local reparametrization trick.
+
+\[
+Z = M_Z + S_Z \odot E_Z,
+\qquad
+(E_Z)_{ij}\overset{\mathrm{iid}}{\sim}\mathcal{N}(0,1).
+\]
+
+Substituting our expressions for the mean and variance of the output, we
+arrive at the following calculation.
+
+\[
+\boxed{
+Z = X * M_W + M_b +
+\sqrt{X^2 * S_W^2 + S_b^2}\odot E_Z
+}
+\]
+
+This approach is also applicable to convolutional layers with multiple
+input and output channels, where the convolution operation accounts for
+the summation over the input channels.
+
+So rather than directly sampling the weights and biases of each
+convolutional layer, we perform two convolution operations, one to
+calculate the mean and another to calculate the variance of the
+individual output components. The only quantity we then need to sample
+is \(E_Z\).
+
+One distinction to make between this approach and the linear layer is
+that the same convolutional weights are applied across different spatial
+locations of the input. Consequently, even though the individual weights
+are assumed to be independent, the components of the convolution output
+are not necessarily independent. By independently sampling the output
+components, we preserve their marginal Gaussian distributions but
+neglect the spatial covariance between them. Thus, this implementation
+of the local reparametrization trick constitutes an additional
+approximation.
+
+\section{Implementation}\label{implementation}
+
+For the implementation of both networks, we utilize PyTorch. The
+architecture consists of three convolutional layers with 16, 32, and 64
+output channels, respectively, each utilizing a \(3\times3\) kernel.
+Following each convolution, we apply a ReLU activation function and max
+pooling. We then employ adaptive average pooling before passing the
+output through two fully connected layers, the last of which outputs ten
+logits.
+
+The deterministic and Bayesian networks share the same overall
+architecture. The primary difference is that in the Bayesian network,
+the standard convolutional and linear layers are replaced with Bayesian
+versions, where the weights and biases are treated as Gaussian random
+variables. For simplicity, we assume standard normal priors and
+implement the Bayesian layers through the local reparametrization trick
+described previously.
+
+The full implementation can be found at
+\href{INSERT-GITHUB-LINK}{GitHub}.
+
+\section{Data Source}\label{data-source}
+
+The dataset utilized in this project is
+\href{https://www.kaggle.com/datasets/alessiocorrado99/animals10}{Animals-10},
+provided by Corrado Alessio on Kaggle. The dataset contains
+approximately 28,000 images belonging to ten animal classes. However, in
+this project I only trained on images with the \texttt{.jpeg} extension,
+leaving a total of 24,209 images rather than the full dataset.
+
+The dataset description also mentions that some images may be erroneous
+or unusual. I did not manually inspect and prune the dataset, so it is
+possible that some noisy or irregular images remain in the training and
+testing data.
+
+Each image is resized to \(128\times128\) pixels, with pixel values
+scaled between zero and one. Thus, the input to the network is a tensor
+of dimensions \(3\times128\times128\), and the output consists of ten
+logits corresponding to the ten animal classes.
+
+\section{Goal}\label{goal}
+
+The primary goal of this project is not necessarily to obtain the
+highest possible classification accuracy, but rather to investigate what
+is gained by implementing Bayesian inference in a convolutional neural
+network. In particular, I would like to see whether a Bayesian network
+is better able to express uncertainty, especially when making incorrect
+predictions, while maintaining performance comparable to that of a
+deterministic network.
+
+\section{Training and Testing}\label{training-and-testing}
+
+The dataset is randomly partitioned into training, validation, and
+testing sets consisting of 70\%, 20\%, and 10\% of the images,
+respectively. Both networks are trained for 30 epochs using the Adam
+optimizer with a learning rate of \(10^{-3}\) and a batch size of 512.
+
+For the deterministic network, training is based on the usual
+cross-entropy loss. For the Bayesian network, training is based on the
+negative ELBO, consisting of the cross-entropy term together with a KL
+divergence penalty.
+
+During training and validation, a single forward pass is used for each
+batch. For testing the Bayesian network, multiple stochastic forward
+passes are performed and the resulting softmax probabilities are
+averaged to approximate the predictive distribution.
+
+\section{Results and Discussion}\label{results-and-discussion}
+
+The training and validation accuracies for both networks are shown in
+Figure~\ref{fig-accuracy}. Both models improve steadily during training.
+The Bayesian network achieves somewhat higher training accuracy, though
+the validation accuracies of the two models remain quite similar
+throughout training.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{figures/training_vs_validation_accuracy.pdf}
+
+}
+
+\caption{\label{fig-accuracy}Training and validation accuracy for both
+networks.}
+
+\end{figure}%
+
+The final results are summarized below.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Metric & Deterministic & Bayesian \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Training accuracy & 58.39\% & 62.70\% \\
+Validation accuracy & 57.08\% & 57.39\% \\
+Testing accuracy & 57.11\% & 56.94\% \\
+\end{longtable}
+}
+
+The two networks did learn the classifications somewhat differently, see
+below the normalized confusion matrices Figure~\ref{fig-confusion}.
+
+\begin{figure}
+
+\begin{minipage}[t]{0.50\linewidth}
+
+\raisebox{-\height}{
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={Deterministic CNN}]{figures/deterministic_cnn_confusion.pdf}}
+
+}
+
+\subcaption{\label{}Deterministic CNN}
+\end{minipage}%
+%
+\begin{minipage}[t]{0.50\linewidth}
+
+\raisebox{-\height}{
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={Bayesian CNN}]{figures/bayesian_confusion.pdf}}
+
+}
+
+\subcaption{\label{}Bayesian CNN}
+\end{minipage}%
+
+\caption{\label{fig-confusion}Normalized confusion matrices for the
+deterministic and Bayesian networks.}
+
+\end{figure}%
+
+To investigate predictive uncertainty, I compute the predictive entropy
+for each test image and compare the distributions for correct and
+incorrect predictions. The entropy is given by
+
+\[
+H(p) = -\sum_{i=1}^{10} p_i \log(p_i).
+\]
+
+A larger entropy indicates a more spread-out predictive distribution and
+therefore a less confident prediction.
+
+As shown in Figure~\ref{fig-uncertainty}, the median entropy for
+Bayesian network provides some evidence for more confidence in correct
+predictions, but unfortunately doesn't support less confidence for
+incorrect predicitons.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{figures/uncertainty_predictions.pdf}
+
+}
+
+\caption{\label{fig-uncertainty}Predictive entropy for correct and
+incorrect predictions.}
+
+\end{figure}%
+
+Overall, the uncertainty analysis suggests that the Bayesian network
+does capture some meaningful predictive uncertainty, but in this
+experiment the improvement is not strong enough to claim a clear
+advantage over the deterministic baseline.
+
+\section{Conclusion}\label{conclusion}
+
+In this project, I implemented Bayesian inference in both linear and
+convolutional layers through the local reparametrization trick, and
+compared the resulting Bayesian CNN with a deterministic CNN of the same
+architecture on the Animals-10 dataset.
+
+The main conclusion is that the Bayesian network did not significantly
+outperform the deterministic model in terms of classification accuracy.
+While the Bayesian model did exhibit some differences in predictive
+uncertainty, particularly in the relationship between entropy and
+prediction correctness, the results were not strong enough to
+demonstrate a decisive advantage.
+
+Nevertheless, the project was still useful in showing how Bayesian ideas
+can be incorporated into neural networks, and how uncertainty can be
+measured in practice. There are several possible directions for future
+work, including exploring different priors, improving the variational
+approximation, and testing the models on images or classes not
+encountered during training.
+
+
+
+
+\end{document}
