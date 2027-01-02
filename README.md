@@ -1,1 +1,1 @@
-This is my final project for a course  with Bayesian CNN's, the notebook features my work creating the network. Built in python version 3.14.10, use pip install -r requirements.txt to install all the packages.
+This is my final project for a course  with Bayesian CNN's, the notebook animals10.ipynb features my work creating the network. Built in python version 3.14.10, use pip install -r requirements.txt to install all the packages.
